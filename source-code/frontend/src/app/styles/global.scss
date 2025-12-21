@@ -27,8 +27,8 @@ body {
 	line-height: var(--font-line-height);
 	font-family: sans-serif;
 	font-weight: 400;
-	background-color: colors.$black;
-	color: colors.$white;
+	background-color: colors.$background-primary;
+	color: colors.$text-primary;
 	-webkit-text-size-adjust: 100%;
 }
 
