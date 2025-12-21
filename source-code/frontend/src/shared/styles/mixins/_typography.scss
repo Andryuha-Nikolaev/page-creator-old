@@ -70,7 +70,7 @@
 	line-height: 1.2;
 }
 
-@mixin link-1() {
+@mixin link-primary() {
 	font-weight: 400;
 	text-underline-offset: 2px;
 	width: fit-content;
@@ -78,11 +78,11 @@
 	@include transition.create(color);
 
 	@include interaction.hover {
-		color: colors.$blue;
+		color: colors.$link-primary-hover;
 	}
 
 	@include interaction.active {
-		color: colors.$blue;
+		color: colors.$link-primary-active;
 	}
 
 	@include interaction.disabled {

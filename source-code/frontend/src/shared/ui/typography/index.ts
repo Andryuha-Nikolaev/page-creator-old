@@ -10,7 +10,7 @@ const typographyVariants = {
 	textAdditional: s.textAdditional,
 	textSm: s.textSm,
 	textHelper: s.textHelper,
-	link1: s.link1,
+	linkPrimary: s.linkPrimary,
 };
 
 type TypographyVariants = keyof typeof typographyVariants;
