@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-	output: "standalone",
+	// output: "standalone",
 	images: {
 		formats: ["image/webp"],
 		remotePatterns: [
@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
 		qualities: [90, 100],
 	},
 	reactCompiler: true,
+	experimental: {
+		useCache: true,
+	},
 };
 
 export default nextConfig;

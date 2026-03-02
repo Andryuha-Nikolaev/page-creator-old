@@ -6,10 +6,10 @@ import { login as onLogin } from "$shared/api/code-gen";
 import { ROUTES_CONSTANTS } from "$shared/config";
 import { pickCookiesFromResponse } from "$shared/lib/index.server";
 
-export async function login(redirectTo?: string) {
+export async function login(email: string, redirectTo?: string) {
 	const { response } = await onLogin({
 		body: {
-			email: "andryuha_nikolaev@mail.ru",
+			email,
 			password: "123456",
 		},
 	});

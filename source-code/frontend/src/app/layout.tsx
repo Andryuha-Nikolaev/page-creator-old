@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import "./styles/index.scss";
 
 import { viewportConfig } from "$shared/config";
-import { UserContextProvider } from "$entities/user";
-import { getUser } from "$entities/user/index.server";
+
+import { Providers } from "./providers";
 
 export const metadata: Metadata = {
 	title: "Create Next App",
@@ -13,17 +13,15 @@ export const metadata: Metadata = {
 
 export const viewport = viewportConfig;
 
-export default async function RootLayout({
+export default function RootLayout({
 	children,
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
-	const user = await getUser();
-
 	return (
 		<html lang="ru">
 			<body>
-				<UserContextProvider value={user}>
+				<Providers>
 					<main
 						style={{
 							alignItems: "center",
@@ -31,10 +29,9 @@ export default async function RootLayout({
 							textAlign: "center",
 						}}
 					>
-						<h3>{user?.name ?? "No login"}</h3>
 						{children}
 					</main>
-				</UserContextProvider>
+				</Providers>
 			</body>
 		</html>
 	);
