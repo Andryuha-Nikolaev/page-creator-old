@@ -14,6 +14,6 @@ export async function updateUser(data: UserDto, userId: string) {
 	});
 
 	if (response.ok) {
-		updateTag(userId);
+		updateTag(`user:${userId}`);
 	}
 }

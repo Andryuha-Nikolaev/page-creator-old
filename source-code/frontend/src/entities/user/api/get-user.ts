@@ -16,7 +16,7 @@ export async function getUser(headers: HeadersInit | null) {
 	});
 
 	if (data) {
-		cacheTag(data.user.id);
+		cacheTag(`user:${data.user.id}`);
 
 		return data.user;
 	}
