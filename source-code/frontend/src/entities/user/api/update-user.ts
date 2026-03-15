@@ -4,9 +4,8 @@ import { updateTag } from "next/cache";
 
 import { createApi } from "$shared/api";
 import { updateProfile, type UserDto } from "$shared/api/code-gen";
-import { REVALIDATE_TAGS } from "$shared/config";
 
-export async function updateUser(data: UserDto) {
+export async function updateUser(data: UserDto, userId: string) {
 	const client = await createApi({ bearer: true, authorized: true });
 
 	const { response } = await updateProfile({
@@ -15,6 +14,6 @@ export async function updateUser(data: UserDto) {
 	});
 
 	if (response.ok) {
-		updateTag(REVALIDATE_TAGS.USER);
+		updateTag(`user:${userId}`);
 	}
 }

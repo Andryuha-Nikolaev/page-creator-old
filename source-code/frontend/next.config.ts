@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-	output: "standalone",
 	images: {
-		formats: ["image/webp"],
+		formats: ["image/webp", "image/avif"],
 		remotePatterns: [
 			{
 				hostname: "**",
@@ -13,6 +12,13 @@ const nextConfig: NextConfig = {
 		qualities: [90, 100],
 	},
 	reactCompiler: true,
+	experimental: {
+		useCache: true,
+	},
 };
+
+if (process.env.NEXT_PUBLIC_BUILD_PROFILE !== "local") {
+	nextConfig.output = "standalone";
+}
 
 export default nextConfig;

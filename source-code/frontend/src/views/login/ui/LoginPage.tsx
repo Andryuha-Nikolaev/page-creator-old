@@ -16,7 +16,16 @@ export const LoginPage = () => {
 			<div>
 				<Link href={ROUTES_CONSTANTS.SETTINGS}>Account settings page</Link>
 			</div>
-			<button onClick={() => void login(parseReturnUrl())}>On login</button>
+			<button
+				onClick={() =>
+					void login("andryuha_nikolaev@mail.ru", parseReturnUrl())
+				}
+			>
+				On login andryuha_nikolaev@mail.ru
+			</button>
+			<button onClick={() => void login("andryuha@mail.ru", parseReturnUrl())}>
+				On login andryuha@mail.ru
+			</button>
 		</div>
 	);
 };
