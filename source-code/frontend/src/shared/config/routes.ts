@@ -5,4 +5,5 @@ export const ROUTES_CONSTANTS = {
 	SETTINGS: `${ACCOUNT_ROUTE}/settings`,
 	LOGIN: "/login",
 	LOGOUT: "/logout",
+	WITHINGS_CALLBACK: "/withings/callback",
 };
